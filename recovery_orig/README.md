@@ -1,0 +1,51 @@
+# Controle Financeiro 2027
+
+App de controle financeiro pessoal: ganhos, gastos, reservas, contas fixas com vencimento, calendário, resumo do período, metas, orçamentos e relatórios. HTML, CSS e JavaScript puros, sem build e sem framework.
+
+## Como rodar
+
+Requisitos: [Node.js](https://nodejs.org) 18+ e o VS Code.
+
+```bash
+npm install        # só para os testes e o Prettier
+npm run dev        # abre em http://localhost:5173
+```
+
+Sem Node, também funciona: abra `index.html` no navegador, ou use a extensão **Live Server** do VS Code (botão "Go Live").
+
+## Seus dados
+
+- Ficam no navegador (`localStorage`, chave `cf27`). Limpar os dados do site apaga tudo, então **baixe backups com frequência** (Mais → Baixar backup completo).
+- Para trazer dados existentes: Mais → **Importar backup (JSON)**. Em `data/` há `exemplo.json` (dados fictícios) e, se você recebeu, `meus-dados.json` (seus dados reais; está no `.gitignore` para não ir ao Git).
+- A importação junta com o que já existe (pelo `id`), não apaga nada.
+- Cada navegador/aparelho tem os próprios dados. Para levar para outro lugar, use backup + importar.
+
+## Estrutura
+
+```
+index.html           marcação (telas, folhas de edição, tab bar)
+src/css/styles.css   todo o visual (tema escuro padrão, claro via botão)
+src/js/platform.js   adaptador: downloads e modo local (localStorage)
+src/js/app.js        toda a lógica (um único script, ordem importa)
+tests/               testes de fumaça com Playwright
+data/                backups e exemplos
+docs/ARQUITETURA.md  como o código funciona; leia antes de mexer
+```
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | servidor local na porta 5173 |
+| `npm test` | roda todos os testes (abre um Chromium invisível) |
+| `npm run check` | confere a sintaxe dos scripts |
+| `npm run format` | formata JS e CSS com Prettier |
+| `npm run capturas` | gera imagens das telas em `tests/out/` |
+
+Na primeira vez dos testes: `npx playwright install chromium`.
+
+## Observações
+
+- A fonte Inter vem do Google Fonts. Sem internet, o app usa a fonte do sistema.
+- Ao abrir pela primeira vez o app começa vazio (sem contas de exemplo): cadastre suas contas ou importe um backup.
+- Veja `docs/ARQUITETURA.md` para a lista de dívidas técnicas e ideias de próximos passos.

@@ -1,0 +1,202 @@
+{
+ "lanc": [
+  {
+   "categoria": "Alimentação",
+   "data": "2026-12-11",
+   "desc": "Mercado",
+   "id": "179705517901246",
+   "tipo": "gasto",
+   "valor": 68
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-11",
+   "desc": "Italin",
+   "id": "1797055283635166",
+   "tipo": "ganho",
+   "valor": 117
+  },
+  {
+   "categoria": "Transporte",
+   "data": "2026-12-12",
+   "desc": "Gasolina · Pix",
+   "id": "1797099467265599",
+   "tipo": "gasto",
+   "valor": 15
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-12",
+   "desc": "Italian",
+   "id": "1797117393178821",
+   "tipo": "ganho",
+   "valor": 187
+  },
+  {
+   "categoria": "Transporte",
+   "data": "2026-12-13",
+   "desc": "Gasolina",
+   "id": "1797191372369759",
+   "tipo": "gasto",
+   "valor": 20
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-13",
+   "desc": "",
+   "id": "1797191395982611",
+   "tipo": "ganho",
+   "valor": 132
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-15",
+   "desc": "99",
+   "id": "1797346177996875",
+   "tipo": "ganho",
+   "valor": 85
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-16",
+   "desc": "99/italin",
+   "id": "1797447520162288",
+   "tipo": "ganho",
+   "valor": 124.3
+  },
+  {
+   "categoria": "Transporte",
+   "data": "2026-12-16",
+   "desc": "Gasolina",
+   "id": "1797447544330120",
+   "tipo": "gasto",
+   "valor": 30
+  },
+  {
+   "categoria": "Contas e serviços",
+   "data": "2026-12-17",
+   "desc": "5G",
+   "id": "1797504599405331",
+   "tipo": "gasto",
+   "valor": 50
+  },
+  {
+   "categoria": "Transporte",
+   "data": "2026-12-17",
+   "desc": "Gasolina",
+   "id": "1797616942632106",
+   "tipo": "gasto",
+   "valor": 15
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-17",
+   "desc": "99",
+   "id": "1797617118228506",
+   "tipo": "ganho",
+   "valor": 19.1
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-17",
+   "desc": "Italian",
+   "id": "1797617169277452",
+   "tipo": "ganho",
+   "valor": 109
+  },
+  {
+   "categoria": "Renda extra",
+   "data": "2026-12-17",
+   "desc": "Reembolso Amanda",
+   "id": "1797617265592416",
+   "tipo": "ganho",
+   "valor": 75
+  },
+  {
+   "categoria": "Transporte",
+   "data": "2026-12-18",
+   "desc": "Gasolina",
+   "id": "1797617312243323",
+   "tipo": "gasto",
+   "valor": 46.86
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-18",
+   "desc": "99",
+   "id": "1797617331660352",
+   "tipo": "ganho",
+   "valor": 62
+  },
+  {
+   "categoria": "Renda extra",
+   "data": "2026-12-15",
+   "desc": "Reembolso (dia do cinema)",
+   "id": "1797626621710388",
+   "tipo": "ganho",
+   "valor": 100
+  },
+  {
+   "categoria": "Trabalho",
+   "data": "2026-12-18",
+   "desc": "Italin",
+   "id": "1797641778996205",
+   "tipo": "ganho",
+   "valor": 114
+  }
+ ],
+ "contas": [
+  {
+   "dia": 14,
+   "id": "c1797056616820294",
+   "ini": "2027-01",
+   "n": 0,
+   "nome": "Aluguel",
+   "valor": 1800
+  },
+  {
+   "dia": 4,
+   "id": "c1797056808518444",
+   "ini": "2027-01",
+   "n": 0,
+   "nome": "Parcela moto",
+   "valor": 700
+  },
+  {
+   "dia": 4,
+   "id": "c1797126737979682",
+   "ini": "2027-01",
+   "n": 0,
+   "nome": "Alura",
+   "valor": 120
+  },
+  {
+   "dia": 23,
+   "id": "c1797298808533527",
+   "ini": "2026-12",
+   "n": 0,
+   "nome": "Cartão Matheus",
+   "valor": 1420
+  },
+  {
+   "dia": 8,
+   "id": "c2",
+   "ini": "2027-01",
+   "n": 0,
+   "nome": "Água",
+   "valor": 80
+  }
+ ],
+ "folgas": [
+  {
+   "data": "2026-12-14",
+   "id": "2026-12-14"
+  }
+ ],
+ "pagos": [],
+ "cfg": [],
+ "orc": [],
+ "metas": [],
+ "prefs": [],
+ "vals": []
+}

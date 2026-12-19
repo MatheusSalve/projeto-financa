@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a1020"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Controle Financeiro 2027</title>
+<meta name="description" content="Painel de finanças pessoais para 2027, com visual de app de banco: ganhos, gastos e reserva por dia, contas fixas com ícones e cartão de crédito, orçamentos, metas, calendário com página de resumo de cada dia e gráficos de ganhos e gastos por categoria, alertas, modo privacidade, backup e exportação.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/styles.css"></head><body><div id="bd" data-x="shx"></div><div id="toast" role="status" aria-live="polite"></div><div class="w">
+<div class="top"><div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div style="min-width:0"><h1>Controle Financeiro</h1><div class="sub" id="sync"></div></div></div><div id="pick" style="display:flex;gap:6px"><button class="g" data-a="prev" aria-label="Período anterior" style="font-size:18px;padding:4px 12px">‹</button><select id="mes" aria-label="Período"></select><button class="g" data-a="next" aria-label="Próximo período" style="font-size:18px;padding:4px 12px">›</button></div><button class="ib" id="thm" data-a="tema" aria-label="Tema"></button><button class="ib" id="eye" data-x="olho" aria-label="Ocultar valores"></button><div class="sub" id="per"></div></div>
+<button class="g" id="nlb" data-a="fab" style="display:none;width:100%;margin:-6px 0 14px">+ Novo lançamento</button>
+<div class="tabs" id="tabs"><button data-t="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button><button data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendário</span></button><button data-t="con"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Contas</span></button><button data-t="sum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Resumo</span></button><button data-t="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>Mais</span></button></div>
+
+<div class="p" id="p-res">
+<div class="ctx" id="ctx"></div>
+<div class="c" id="onb"></div>
+<div class="c" id="kpi"></div>
+<div class="c" id="central" style="display:none"></div>
+<div class="c" id="pode" style="display:none"></div>
+<div class="c" id="hj" style="display:none"><h2>Hoje</h2><div class="sub" id="hjt"></div><div id="harc" style="text-align:center;max-width:160px;margin:6px auto 0"></div><div class="bar" style="display:none"><i id="hb"></i></div><div class="sub" id="sem" style="display:none"></div><div style="display:flex;gap:8px;margin-top:8px"><input type="number" id="hv" step="0.01" min="0" placeholder="Ganho de hoje (R$)" style="flex:1"><button data-a="hoje">Lançar ganho</button></div><div style="margin-top:8px"><button class="g" data-a="fab" style="padding:9px 12px">+ Gasto ou reserva</button></div></div>
+<div class="c" id="prox"></div>
+<div class="c" id="vis"><h2>Visão do mês</h2><div class="arcs" id="arcs2"></div><div id="cvd" style="margin-top:12px"></div></div>
+<div class="c" id="rsv"></div>
+<div class="c" id="hl" style="display:none"><h2>Últimos lançamentos</h2><div id="hll"></div></div>
+</div>
+
+<div class="p" id="p-cal"><div id="dayv" style="display:none"></div><div class="c" id="calc"><h2>Calendário do período</h2><div class="sub" id="calinfo" style="margin-bottom:10px"></div><div class="cal" id="cal"></div>
+<div class="lg"><span><i class="cg"></i>Cumprida</span><span><i class="cb"></i>Extra</span><span><i class="cy"></i>Parcial</span><span><i class="cr"></i>Não cumprida</span><span>⚠ Prejuízo</span><span>🔔 Conta</span></div><div id="dia" style="margin-top:12px"></div><details class="acc c"><summary>Dias de folga</summary><div class="inner"><div class="c"><div class="sub" style="margin-bottom:8px">Segundas já são folga. Marque feriados ou dias parados.</div>
+<div style="display:flex;gap:8px"><input type="date" id="fd" aria-label="Data da folga" style="flex:1"><button data-a="folga">Marcar</button></div><div id="fl" style="margin-top:8px"></div></div></div></details></div></div>
+
+<div class="p" id="p-con">
+<div class="c" id="conhero" style="display:none"></div>
+<div id="conhead"></div>
+<div id="consum"></div>
+<div id="conlist"></div>
+<div class="c" id="confix"></div>
+</div>
+
+<div class="p" id="p-mais">
+<div class="gh">Planejamento</div>
+<details class="acc c"><summary>Meta diária e reserva</summary><div class="inner"><div class="c"><div class="sub" style="margin-bottom:14px">A meta do dia é a maior entre o seu mínimo e o necessário para pagar as contas, guardar a reserva e cobrir os gastos do dia a dia.</div>
+<div class="fg"><label class="fld"><span>Mínimo por dia (R$)</span><input type="number" id="gm" min="0" step="1" inputmode="decimal"><small>Quanto você quer ganhar por dia, no mínimo.</small></label>
+<label class="fld"><span>Reserva por semana (R$)</span><input type="number" id="gr" min="0" step="1" inputmode="decimal"><small>Valor que você guarda toda semana.</small></label>
+</div>
+<details class="adv"><summary>Avançado</summary><div class="fg" style="margin-top:12px"><label class="fld"><span>Gastos do dia a dia (R$ por dia)</span><input type="number" id="gd" min="0" step="1" inputmode="decimal"><small>Comida, combustível e outros gastos diários.</small></label>
+<label class="fld"><span>Objetivo de reserva (R$ total)</span><input type="number" id="go" min="0" step="1" inputmode="decimal"><small>Deixe 0 se ainda não tem um alvo.</small></label></div></details>
+<button data-a="cfg" style="margin-top:16px;width:100%">Salvar meta</button></div></div></details>
+<details class="acc c" id="d-orc"><summary>Orçamentos por categoria</summary><div class="inner"><div class="c"><h2>Limite mensal por categoria</h2><div class="sub" style="margin-bottom:8px">Defina quanto pode gastar por mês em cada categoria. O app avisa aos 80% e quando estoura.</div>
+<form id="of"><select class="f" id="onm" required></select><input class="f" id="olm" type="number" min="1" step="0.01" placeholder="Limite mensal (R$)" required><button class="f" type="submit">Salvar orçamento</button></form></div><div class="c"><div id="ol"></div></div></div></details>
+<details class="acc c" id="d-met"><summary>Metas e cofrinhos</summary><div class="inner"><div class="c"><h2>Nova meta</h2>
+<form id="mf"><input class="f" id="mnm" placeholder="Nome (ex.: Moto, Curso, Reserva de emergência)" required><label class="sub">Valor da meta (R$)<input type="number" id="mal" min="1" step="0.01" required style="margin-top:4px"></label><label class="sub">Já guardado (R$)<input type="number" id="mgu" min="0" step="0.01" style="margin-top:4px"></label><label class="f sub">Prazo (opcional)<input type="month" id="mpz" style="width:100%;margin-top:4px"></label><button class="f" type="submit">Criar meta</button></form></div><div class="c"><div id="ml"></div></div></div></details>
+
+<div class="c" id="catm"></div>
+<div class="gh">Dados</div>
+<details class="acc c"><summary>Exportar, backup e importar</summary><div class="inner"><div class="c"><div class="act">
+<div><button data-a="csv">Exportar lançamentos (planilha CSV)</button><small>Abre no Excel ou no Google Planilhas.</small></div>
+<div><button class="g" data-a="bkp">Baixar backup completo (JSON)</button><small>Todos os seus dados em um único arquivo.</small></div>
+<div><input type="file" id="imp" accept=".json,application/json" style="display:none"><button class="g" data-x="imp">Importar backup (JSON)</button><small id="impst">Restaura os dados de um backup baixado antes.</small></div>
+<div><button class="g" data-a="mig" id="mg" style="display:none">Enviar dados deste aparelho pra sua conta</button></div>
+</div></div></div></details>
+</div>
+
+<div class="p" id="p-sum">
+<div class="grid" id="cards"></div>
+<div class="c" id="mt"><h2>Meta de ganhos do período</h2><div class="bar"><i id="pb"></i></div><div class="sub" id="pt"></div><div id="rit" style="margin-top:6px"></div><div class="sub" id="cmp"></div></div>
+<div class="c" id="gch"><div class="seg2" id="gseg"></div><div class="arcs" id="arcs"></div><div id="ch2"></div><div class="lg" id="chl"></div></div>
+<div class="c"><h2>Ganhos por categoria</h2><div id="cgn"></div></div>
+<div class="c"><h2>Gastos por categoria</h2><div id="cgs"></div></div>
+<div class="c" id="saude"></div>
+<div class="c" id="orcv"></div>
+<div class="c" id="insg"></div>
+<div class="c" id="metv"></div>
+<div class="c" id="wkd"></div>
+<div class="c" id="rpt"><h2>Relatório do período</h2><div class="sub" style="margin-bottom:12px">Um arquivo pronto para guardar, enviar ou imprimir: resumo, categorias, contas e todos os lançamentos do período selecionado.</div><button data-x="rpt">Baixar relatório</button></div>
+<div class="c full" id="ll"><h2>Lançamentos do período</h2><input id="bq" type="search" placeholder="Buscar por categoria ou descrição" style="width:100%;margin-bottom:8px"><select id="ft" style="margin-bottom:8px"><option value="">Todos</option><option value="ganho">Ganhos</option><option value="gasto">Gastos</option><option value="reserva">Guardado</option><option value="usoreserva">Da reserva</option></select><div id="list"></div></div>
+<div class="c full"><h2>Visão do ano</h2><div class="sc"><table id="yr"></table></div></div>
+</div>
+
+<form class="c" id="qkc" autocomplete="off"><button type="button" class="sx" data-x="shx" aria-label="Fechar">✕</button><h2>Lançamento rápido</h2><div class="seg2" id="qkt"><button type="button" data-x="qt" data-v="ganho" class="on">Ganho</button><button type="button" data-x="qt" data-v="gasto">Gasto</button></div><input id="qv" class="qv" type="text" inputmode="decimal" placeholder="0,00" aria-label="Valor em reais" autocomplete="off"><div class="qch" id="qcats"></div><input id="qd" type="text" placeholder="Descrição (opcional)" maxlength="80"><div class="act"><button type="submit" id="qs">Lançar hoje</button><button type="button" class="g" data-x="qmore">Mais opções</button></div></form>
+<form class="c" id="vlc" autocomplete="off"><button type="button" class="sx" data-x="shx" aria-label="Fechar">✕</button><h2 id="vlh">Valor do mês</h2><div class="sub" id="vls"></div><label for="vlv" style="display:block;margin-top:12px">Valor deste mês (R$)</label><input id="vlv" type="text" inputmode="decimal" placeholder="0,00"><div class="sub" style="margin-top:6px">Valor padrão da conta: <b id="vld"></b></div><label class="chk" id="vlpw"><input type="checkbox" id="vlp"> Marcar como paga ao salvar</label><div class="act"><button type="submit">Salvar valor</button><button type="button" class="g" id="vlr" data-x="vlreset">Usar valor padrão</button></div></form>
+<form class="c" id="cgc" autocomplete="off"><button type="button" class="sx" data-x="shx" aria-label="Fechar">✕</button><h2 id="cgh">Categoria</h2><div class="sub" id="cgt"></div><label for="cgv" style="display:block;margin-top:12px">Nome da subcategoria</label><input id="cgv" list="cgl" type="text" maxlength="40" required><label for="cgk" style="display:block;margin-top:12px">Categoria</label><select id="cgk"></select><datalist id="cgl"></datalist><div class="sub">Todos os lançamentos com esta descrição passam para o novo nome. Se já existir uma igual, as duas viram uma só.</div><div class="act"><button type="submit">Salvar nome</button></div></form>
+<div class="c" id="cfc"><button type="button" class="sx" data-x="shx" aria-label="Fechar">✕</button><h2 id="ch">Nova conta</h2>
+<form id="cf" autocomplete="off">
+<label class="fld f"><span>Nome da conta</span><input id="cnm" placeholder="Ex.: Aluguel, Internet, Cartão" required></label>
+<label class="fld f"><span>Valor (R$)</span><input type="number" id="cv" step="0.01" min="0.01" inputmode="decimal" placeholder="0,00" required>
+<label class="chk"><input type="checkbox" id="cvr"> O valor muda todo mês (luz, água, cartão…). Eu informo o valor real quando chegar</label></label>
+<div class="f"><div class="fl">Vence todo dia</div><div class="dpk" id="dpk"></div><input type="hidden" id="cd" value="14"></div>
+<div class="f"><div class="fl">Primeira cobrança</div><div class="ym"><select id="cim" aria-label="Mês"></select><select id="ciy" aria-label="Ano"></select></div><input type="hidden" id="ci" value="2027-01"></div>
+<div class="f"><div class="fl">Duração</div><div class="seg"><label><input type="radio" name="cdu" value="m" checked><span>Todo mês</span></label><label><input type="radio" name="cdu" value="p"><span>Parcelada</span></label></div></div>
+<label class="fld f" id="cpw" style="display:none"><span>Número de parcelas</span><input type="number" id="cp" min="2" max="120" value="12" inputmode="numeric"></label>
+<div class="f cpv" id="cpv"></div>
+<button class="f" type="submit" id="cs">Salvar conta</button><button class="f g" type="button" id="cc" data-a="ccancel">Cancelar</button>
+</form></div>
+<div class="c" id="flc"><button type="button" class="sx" data-x="shx" aria-label="Fechar">✕</button><h2 id="fh">Novo lançamento</h2>
+<form id="fm"><div class="seg"><label><input type="radio" name="t" value="ganho" checked><span>Ganho</span></label><label><input type="radio" name="t" value="gasto"><span>Gasto</span></label><label><input type="radio" name="t" value="reserva"><span>Guardar</span></label><label><input type="radio" name="t" value="usoreserva"><span>Da reserva</span></label></div>
+<input type="date" id="dt" required><input type="number" id="vl" step="0.01" min="0" placeholder="Valor (R$)" required>
+<div class="ctc" id="ctc"></div><input id="ct" type="hidden"><input id="ds" placeholder="Descrição (opcional) · vira subcategoria"><div class="ctc" id="dsc"></div><datalist id="cts"></datalist><datalist id="ctg"></datalist>
+<button class="f" type="submit" id="sb">Adicionar</button><button class="f g" type="button" id="cn" style="display:none" data-a="cancel">Cancelar edição</button></form></div>
+
+<div class="sub" id="st" style="margin-top:12px"></div>
+</div>
+<script src="src/js/platform.js"></script>
+<script src="src/js/app.js"></script>
+</body></html>

@@ -1,0 +1,99 @@
+{
+ "lanc": [
+  {
+   "id": "e1",
+   "tipo": "ganho",
+   "data": "2027-01-02",
+   "valor": 180,
+   "categoria": "Trabalho",
+   "desc": "Plataforma A"
+  },
+  {
+   "id": "e2",
+   "tipo": "ganho",
+   "data": "2027-01-02",
+   "valor": 95.5,
+   "categoria": "Trabalho",
+   "desc": "Plataforma B"
+  },
+  {
+   "id": "e3",
+   "tipo": "gasto",
+   "data": "2027-01-02",
+   "valor": 42.9,
+   "categoria": "Alimentação",
+   "desc": "Mercado"
+  },
+  {
+   "id": "e4",
+   "tipo": "gasto",
+   "data": "2027-01-03",
+   "valor": 30,
+   "categoria": "Transporte",
+   "desc": "Combustível"
+  },
+  {
+   "id": "e5",
+   "tipo": "ganho",
+   "data": "2027-01-03",
+   "valor": 50,
+   "categoria": "Renda extra",
+   "desc": "Venda"
+  },
+  {
+   "id": "e6",
+   "tipo": "gasto",
+   "data": "2027-01-03",
+   "valor": 19.9,
+   "categoria": "Lazer",
+   "desc": "Cinema"
+  }
+ ],
+ "contas": [
+  {
+   "id": "x1",
+   "nome": "Aluguel",
+   "valor": 1200,
+   "n": 0,
+   "ini": "2027-01",
+   "dia": 10
+  },
+  {
+   "id": "x2",
+   "nome": "Internet",
+   "valor": 100,
+   "n": 0,
+   "ini": "2027-01",
+   "dia": 5
+  },
+  {
+   "id": "x3",
+   "nome": "Cartão",
+   "valor": 600,
+   "n": 0,
+   "ini": "2027-01",
+   "dia": 20
+  }
+ ],
+ "folgas": [],
+ "pagos": [],
+ "cfg": [],
+ "orc": [
+  {
+   "id": "o_alimentacao",
+   "categoria": "Alimentação",
+   "limite": 500
+  }
+ ],
+ "metas": [
+  {
+   "id": "m1",
+   "nome": "Reserva",
+   "alvo": 5000,
+   "guardado": 300,
+   "prazo": "2027-12"
+  }
+ ],
+ "prefs": [],
+ "vals": []
+}

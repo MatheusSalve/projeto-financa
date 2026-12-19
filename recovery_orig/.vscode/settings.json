@@ -1,0 +1,9 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[html]": { "editor.formatOnSave": false },
+  "liveServer.settings.port": 5173,
+  "liveServer.settings.root": "/",
+  "files.eol": "\n",
+  "search.exclude": { "node_modules": true, "tests/out": true }
+}

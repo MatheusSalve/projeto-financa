@@ -1,0 +1,5 @@
+node_modules/
+tests/out/
+.DS_Store
+# seus dados reais: ficam só no seu computador (use data/exemplo.json para demonstrar)
+data/meus-dados.json

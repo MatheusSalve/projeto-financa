@@ -1,0 +1,3 @@
+exemplo.json    dados fictícios para testar (pode ir para o Git)
+meus-dados.json seus dados reais, no formato do backup do app (NÃO vai para o Git)
+Para carregar: abra o app > Mais > Importar backup (JSON) e escolha o arquivo.
