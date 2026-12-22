@@ -27,22 +27,26 @@ function createWindow() {
     height: 850,
     title: "Controle Financeiro 2027",
     webPreferences: {
-      nodeIntegration: true,
-      contextIsolation: false,
+      preload: path.join(__dirname, 'preload.js'),
+      nodeIntegration: false,
+      contextIsolation: true,
     }
   });
 
   mainWindow.loadFile('index.html');
 
-  mainWindow.webContents.on('did-finish-load', () => {
-    const savedData = loadData();
-    if (savedData) {
-      // Escapa as aspas simples para injetar com segurança no JS do navegador
-      const safeData = savedData.replace(/'/g, "\\'");
-      mainWindow.webContents.executeJavaScript(`
-        localStorage.setItem('cf27', '${safeData}');
-        if (typeof render === 'function') render();
-      `);
+  mainWindow.webContents.on('did-finish-load', async () => {
+    try {
+      const savedData = loadData();
+      if (savedData) {
+        const safeData = savedData.replace(/'/g, "\\'");
+        await mainWindow.webContents.executeJavaScript(`
+          localStorage.setItem('cf27', '${safeData}');
+          if (typeof render === 'function') render();
+        `);
+      }
+    } catch (err) {
+      console.error('Erro ao carregar dados iniciais:', err);
     }
   });
 }
@@ -63,17 +67,23 @@ const menuTemplate = [
   }
 ];
 
+// Handlers para IPC
+const { ipcMain } = require('electron');
+
+ipcMain.on('save-data', (event, data) => {
+  saveData(data);
+});
+
+ipcMain.handle('load-data', () => {
+  return loadData();
+});
+
 app.whenReady().then(() => {
   createWindow();
   Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate));
 });
 
 app.on('window-all-closed', async () => {
-  try {
-    const data = await mainWindow.webContents.executeJavaScript(`localStorage.getItem('cf27')`);
-    saveData(data);
-  } catch (err) {
-    console.error('Erro ao salvar dados:', err);
-  }
+  // O salvamento agora é feito de forma proativa pelo renderer ou aqui no fechamento
   if (process.platform !== 'darwin') app.quit();
 });
