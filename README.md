@@ -13,6 +13,17 @@ npm run dev        # abre em http://localhost:5173
 
 Sem Node, também funciona: abra `index.html` no navegador, ou use a extensão **Live Server** do VS Code (botão "Go Live").
 
+## Usar no celular
+
+O projeto é um app instalável (PWA) e funciona offline depois da primeira abertura. Para abrir no celular ele precisa estar publicado em um endereço https. Opções gratuitas:
+
+- **Vercel:** suba a pasta para um repositório no GitHub, importe em vercel.com (sem build, sem configuração: o `vercel.json` já está pronto) e abra o endereço no celular. No Chrome use "Adicionar à tela inicial"; no iPhone, Compartilhar → "Adicionar à Tela de Início".
+- **GitHub Pages:** ative em Settings → Pages apontando para a branch principal.
+
+Só os arquivos do app são publicados (`.vercelignore` deixa `data/`, `tests/` e `docs/` de fora). Seus dados **não** sobem: continuam no navegador de cada aparelho. Para levar os dados do computador para o celular, baixe o backup no computador e importe no celular (Mais → Importar backup). Sincronização automática entre aparelhos exige um backend, veja *próximos passos* em `docs/ARQUITETURA.md`.
+
+Ao publicar uma mudança, aumente o número em `VERSAO` no `sw.js` para os aparelhos pegarem a versão nova.
+
 ## Seus dados
 
 - Ficam no navegador (`localStorage`, chave `cf27`). Limpar os dados do site apaga tudo, então **baixe backups com frequência** (Mais → Baixar backup completo).
@@ -23,6 +34,8 @@ Sem Node, também funciona: abra `index.html` no navegador, ou use a extensão *
 ## Estrutura
 
 ```
+manifest.webmanifest, sw.js, icons/   instalação no celular e uso offline (PWA)
+vercel.json          configuração de publicação
 index.html           marcação (telas, folhas de edição, tab bar)
 src/css/styles.css   todo o visual (tema escuro padrão, claro via botão)
 src/js/platform.js   adaptador: downloads e modo local (localStorage)
@@ -49,3 +62,13 @@ Na primeira vez dos testes: `npx playwright install chromium`.
 - A fonte Inter vem do Google Fonts. Sem internet, o app usa a fonte do sistema.
 - Ao abrir pela primeira vez o app começa vazio (sem contas de exemplo): cadastre suas contas ou importe um backup.
 - Veja `docs/ARQUITETURA.md` para a lista de dívidas técnicas e ideias de próximos passos.
+
+## App de computador (Electron)
+
+O mesmo código roda como programa de desktop. Os dados ficam no arquivo `dados-financeiros.json` da pasta de dados do usuário do sistema e são carregados ao abrir.
+
+```bash
+npm install
+npm start          # abre a janela do app
+npm run build      # gera o executável em dist/ (Windows portátil)
+```

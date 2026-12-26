@@ -29,7 +29,7 @@ const L=[
  await p.click('[data-a=fab]:visible');await p.waitForTimeout(400);await p.screenshot({path:SC+'qk2.png'});
  await p.evaluate(()=>shClose());
  await p.click('[data-t=mais]');await p.waitForTimeout(600);
- await p.evaluate(()=>document.querySelector('#catm').scrollIntoView());await p.waitForTimeout(300);
+ await p.evaluate(()=>{const d=document.querySelector('#d-cat');d.open=true;d.scrollIntoView()});await p.waitForTimeout(300);
  await p.screenshot({path:SC+'catm.png'});
  await p.click('#catm [data-x=cren][data-v="Pet shop"]');await p.waitForTimeout(300);
  await p.screenshot({path:SC+'cgc.png'});await p.fill('#cgv','Pet');await p.selectOption('#cgk','Compras');await p.click('#cgc button[type=submit]');await p.waitForTimeout(500);
