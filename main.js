@@ -25,7 +25,7 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 850,
-    title: "Controle Financeiro 2027",
+    title: "Fluxo",
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
@@ -41,7 +41,7 @@ function createWindow() {
       if (savedData) {
         const safeData = savedData.replace(/'/g, "\\'");
         await mainWindow.webContents.executeJavaScript(`
-          localStorage.setItem('cf27', '${safeData}');
+          localStorage.setItem('fluxo', '${safeData}');
           if (typeof render === 'function') render();
         `);
       }

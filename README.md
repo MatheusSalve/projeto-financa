@@ -1,4 +1,4 @@
-# Controle Financeiro 2027
+# Fluxo
 
 App de controle financeiro pessoal: ganhos, gastos, reservas, contas fixas com vencimento, calendário, resumo do período, metas, orçamentos e relatórios. HTML, CSS e JavaScript puros, sem build e sem framework.
 
@@ -26,7 +26,7 @@ Ao publicar uma mudança, aumente o número em `VERSAO` no `sw.js` para os apare
 
 ## Seus dados
 
-- Ficam no navegador (`localStorage`, chave `cf27`). Limpar os dados do site apaga tudo, então **baixe backups com frequência** (Mais → Baixar backup completo).
+- Ficam no navegador (`localStorage`, chave `fluxo`). Limpar os dados do site apaga tudo, então **baixe backups com frequência** (Mais → Baixar backup completo).
 - Para trazer dados existentes: Mais → **Importar backup (JSON)**. Em `data/` há `exemplo.json` (dados fictícios) e, se você recebeu, `meus-dados.json` (seus dados reais; está no `.gitignore` para não ir ao Git).
 - A importação junta com o que já existe (pelo `id`), não apaga nada.
 - Cada navegador/aparelho tem os próprios dados. Para levar para outro lugar, use backup + importar.
@@ -39,7 +39,9 @@ vercel.json          configuração de publicação
 index.html           marcação (telas, folhas de edição, tab bar)
 src/css/styles.css   todo o visual (tema escuro padrão, claro via botão)
 src/js/platform.js   adaptador: downloads e modo local (localStorage)
-src/js/app.js        toda a lógica (um único script, ordem importa)
+src/js/parts/        toda a lógica, dividida em partes (a ordem dos nomes importa)
+src/js/app.js        gerado a partir de parts/ (não edite; rode npm run bundle)
+scripts/bundle.js    junta as partes em src/js/app.js
 tests/               testes de fumaça com Playwright
 data/                backups e exemplos
 docs/ARQUITETURA.md  como o código funciona; leia antes de mexer
@@ -50,6 +52,7 @@ docs/ARQUITETURA.md  como o código funciona; leia antes de mexer
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | servidor local na porta 5173 |
+| `npm run bundle` | gera `src/js/app.js` a partir de `src/js/parts/` |
 | `npm test` | roda todos os testes (abre um Chromium invisível) |
 | `npm run check` | confere a sintaxe dos scripts |
 | `npm run format` | formata JS e CSS com Prettier |

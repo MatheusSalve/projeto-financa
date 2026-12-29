@@ -24,7 +24,7 @@ const tipos = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   await p.goto(url);
   await p.waitForTimeout(1500);
   const m = await p.evaluate(async () => { const l = document.querySelector("link[rel=manifest]"); const j = await (await fetch(l.href)).json(); return [j.name, j.display, j.icons.length]; });
-  ok(m[0] === "Controle Financeiro 2027" && m[1] === "standalone" && m[2] === 3, "manifesto lido: " + m.join(","));
+  ok(m[0] === "Fluxo" && m[1] === "standalone" && m[2] === 3, "manifesto lido: " + m.join(","));
   const icones = await p.evaluate(async () => (await Promise.all(["icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"].map((u) => fetch(u).then((r) => r.status)))).join(","));
   ok(icones === "200,200,200", "ícones existem: " + icones);
   await p.evaluate(() => navigator.serviceWorker.ready);

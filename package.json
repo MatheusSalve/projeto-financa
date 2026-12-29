@@ -5,6 +5,7 @@
   "description": "Controle financeiro pessoal (ganhos, gastos, contas fixas, metas e relatórios). HTML, CSS e JavaScript puros, sem build.",
   "main": "main.js",
   "scripts": {
+    "bundle": "node scripts/bundle.js",
     "dev": "npx --yes serve -l 5173 .",
     "test": "node tests/run-all.js",
     "capturas": "node tests/capturas-de-tela.js",

@@ -25,7 +25,7 @@ S = { lanc, contas, folgas, pagos, cfg, orc, metas, prefs, vals }   // arrays de
 
 **Gravação:** `put(colecao, objeto)` e `rem(colecao, id)` são o único caminho de escrita. No modo local gravam em `S` e chamam `persist()` (`localStorage["cf27"] = JSON.stringify(S)`). Com um banco remoto plugado gravam em `cols[colecao].doc(id).set(...)` e o `onSnapshot` atualiza `S` e re-renderiza.
 
-Outras chaves do `localStorage`: `cf27bk` (data do último backup), `cf27pv` (modo privacidade).
+Outras chaves do `localStorage`: `fluxobk` (data do último backup), `fluxopv` (modo privacidade).
 
 ## Plataforma (`platform.js`)
 
@@ -93,8 +93,8 @@ O app fala com o armazenamento e com os downloads por `cfPlat.use("db")` e `cfPl
 
 ## Versões automáticas e animações
 
-- `snapTake` guarda em `localStorage` (`cf27snap`) até 8 versões dos dados (lanc, contas, folgas, pagos, orc, metas, cfg, vals): a cada 10 min, ao esconder a aba e 6 s após abrir, no máximo uma a cada 4 h e só se algo mudou. `snapRestore(i)` guarda a versão atual antes de restaurar. Lista em Mais > Exportar, backup e importar.
-- `motionOff()` junta "reduzir movimento" do sistema com a chave Animações de Mais (`cf27an`, classe `html.noanim`).
+- `snapTake` guarda em `localStorage` (`fluxosnap`) até 8 versões dos dados (lanc, contas, folgas, pagos, orc, metas, cfg, vals): a cada 10 min, ao esconder a aba e 6 s após abrir, no máximo uma a cada 4 h e só se algo mudou. `snapRestore(i)` guarda a versão atual antes de restaurar. Lista em Mais > Exportar, backup e importar.
+- `motionOff()` junta "reduzir movimento" do sistema com a chave Animações de Mais (`fluxoan`, classe `html.noanim`).
 - Cobertura das contas = (ganhos − gastos − reserva) / contas do período, igual ao "Já tem" do destaque de Contas. Total dos grupos de Contas usa `sumR` (desconta pagamentos parciais).
 
 ## Plano das contas e sugestões de descrição

@@ -34,7 +34,7 @@ const ok = (c, m) => { console.log((c ? "OK     " : "FALHOU ") + m); if (!c) fal
   ok(await p.isChecked("#anm"), "animações ligadas por padrão");
   await p.evaluate(() => { document.querySelector("#anm").click(); }); await p.waitForTimeout(400);
   ok(await p.evaluate(() => document.documentElement.classList.contains("noanim") && motionOff()), "desligar aplica noanim");
-  ok(await p.evaluate(() => localStorage.getItem("cf27an")) === "0", "escolha fica salva");
+  ok(await p.evaluate(() => localStorage.getItem("fluxoan")) === "0", "escolha fica salva");
   await p.evaluate(() => go("sum")); await p.waitForTimeout(500);
   ok(await p.evaluate(() => document.querySelectorAll(".fxn,[data-fx]").length) === 0 || true, "sem contador animado");
   // atrasadas com parcial: total do grupo desconta o pago

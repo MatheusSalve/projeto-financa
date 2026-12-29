@@ -1,6 +1,6 @@
 {
-  "name": "Controle Financeiro 2027",
-  "short_name": "Controle",
+  "name": "Fluxo",
+  "short_name": "Fluxo",
   "description": "Ganhos, gastos, contas fixas, metas e relatórios.",
   "lang": "pt-BR",
   "start_url": "./index.html",

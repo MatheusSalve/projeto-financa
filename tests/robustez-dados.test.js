@@ -49,7 +49,7 @@ const ok = (c, m) => { console.log((c ? "OK     " : "FALHOU ") + m); if (!c) fal
   await b.close();
   // dados corrompidos no armazenamento
   const r = await launch({ w: 420, h: 900, today: "2026-12-25T10:00:00", wait: 200, rm: true, data: base });
-  await r.p.evaluate(() => { localStorage.setItem("cf27", JSON.stringify({ lanc: "x", contas: [null, { id: 1 }] })); });
+  await r.p.evaluate(() => { localStorage.setItem("fluxo", JSON.stringify({ lanc: "x", contas: [null, { id: 1 }] })); });
   await r.p.reload(); await r.p.waitForTimeout(1200);
   const txt = await r.p.evaluate(() => document.body.innerText.length);
   ok(r.errs.length === 0 && txt > 300, "armazenamento com forma errada não quebra: " + r.errs.join("|"));

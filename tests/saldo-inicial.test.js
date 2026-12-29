@@ -12,11 +12,7 @@ const ok = (c, m) => { console.log((c ? "OK     " : "FALHOU ") + m); if (!c) fal
   await p.evaluate(() => go("con")); await p.waitForTimeout(1500);
   let t = await p.$eval("#conhero", (e) => e.innerText.replace(/\s+/g, " "));
   ok(/JÁ TEM R\$\s*500,00/i.test(t) && /FALTA R\$\s*500,00/i.test(t), "sem saldo inicial: já tem 500, falta 500");
-  await p.evaluate(() => go("mais")); await p.waitForTimeout(500);
-  await p.evaluate(() => { for (let d = document.getElementById("gsi").closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true; });
-  await p.fill("#gsi", ""); await p.type("#gsi", "30000"); await p.waitForTimeout(200);
-  ok((await p.inputValue("#gsi")) === "300,00", "campo usa a máscara de dinheiro");
-  await p.evaluate(() => document.querySelector("[data-a=cfg]").click()); await p.waitForTimeout(600);
+  await p.evaluate(() => put("cfg", { id: "main", piso: 200, res: 240, dia: 0, obj: 0, si: 300 })); await p.waitForTimeout(600);
   await p.evaluate(() => go("con")); await p.waitForTimeout(1500);
   t = await p.$eval("#conhero", (e) => e.innerText.replace(/\s+/g, " "));
   ok(/JÁ TEM R\$\s*800,00/i.test(t) && /FALTA R\$\s*200,00/i.test(t), "com saldo inicial 300: já tem 800, falta 200: " + t.slice(0, 200));

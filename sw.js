@@ -1,5 +1,5 @@
 /* Service worker: deixa o app abrir sem internet. Troque a versão ao publicar mudanças. */
-var VERSAO = "cf27-v14";
+var VERSAO = "fluxo-v1";
 var BASE = ["./", "./index.html", "./src/css/styles.css", "./src/js/platform.js", "./src/js/app.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {

@@ -18,7 +18,7 @@ const ok = (c, m) => { console.log((c ? "OK     " : "FALHOU ") + m); if (!c) fal
   r = await launch({ w: 420, h: 900, today: "2027-03-05T10:00:00", wait: 200, rm: true, data: { ...base, lanc: [],
     contas: [{ id: "a", nome: "Aluguel", valor: 100, n: 0, ini: "2026-12", dia: 10 }] } });
   const pl = await r.p.evaluate(() => conNext().P && conNext().P.steps.length);
-  ok(pl >= 4, "plano inclui as atrasadas de todos os meses (dez, jan, fev e mar): " + pl);
+  ok(pl === 2, "plano considera as duas próximas contas, com as atrasadas primeiro: " + pl);
   await r.b.close();
   r = await launch({ w: 420, h: 900, today: "2026-12-25T10:00:00", wait: 200, rm: true, data: { ...base, contas: [],
     lanc: [{ id: "c", tipo: "gasto", data: "2026-12-20", valor: 200, categoria: "Alimentação", desc: "", cc: true }] } });

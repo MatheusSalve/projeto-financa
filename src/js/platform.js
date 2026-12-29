@@ -6,7 +6,7 @@
  *   cfPlat.use("downloads")  -> { save({ filename, data }) }
  *
  * Aqui definimos a versão local, que roda em qualquer navegador:
- *  - `db` retorna null  -> o app usa o modo local (dados no localStorage, chave "cf27");
+ *  - `db` retorna null  -> o app usa o modo local (dados no localStorage, chave "fluxo");
  *  - `downloads` salva arquivos pelo próprio navegador (backup JSON, CSV e relatório).
  *
  * Se um dia você trocar o armazenamento (IndexedDB, uma API própria, etc.), é aqui que a troca
@@ -17,6 +17,15 @@
   if (typeof window.cfPlat !== "undefined") return; // já fornecido por outro ambiente (ex.: testes)
 
   window.CF_LOCAL = true;
+
+  /* Versões antigas guardavam tudo em "cf27...": copia para "fluxo..." sem apagar o original. */
+  try {
+    ["", "bk", "pv", "an", "rg", "rm", "snap", "tema"].forEach(function (k) {
+      var antigo = localStorage.getItem("cf27" + k);
+      if (antigo !== null && localStorage.getItem("fluxo" + k) === null)
+        localStorage.setItem("fluxo" + k, antigo);
+    });
+  } catch (e) {}
 
   /* Instalável no celular e offline quando servido por http(s) (não em file://). */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
